@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  item: CollectionEntry<'ideas'>;
+  span?: number;
+  variant?: 'white' | 'alabaster' | 'purple' | 'blue' | 'gradient' | 'blue-tint' | 'purple-tint';
+}
+const { item, span = 4, variant = 'white' } = Astro.props;
+const { data } = item;
+const kindLabel: Record<string, string> = {
+  event: 'Event',
+  debate: 'Debates',
+  talk: 'Talk',
+  research: 'Research',
+  show: 'Show',
+  community: 'Community',
+  series: 'Event series and show',
+};
+const dark = ['purple', 'blue', 'gradient'].includes(variant);
+const href = data.href;
+---
+
+<article class:list={['tile', `tile-${variant}`, `span-${span}`, { 'tile-link': !!href, 'on-dark': dark }]}>
+  <div class="cluster">
+    <span class:list={['tag', dark ? 'tag-on-dark' : 'tag-purple']}>{kindLabel[data.kind]}</span>
+    {data.status === 'draft' && <span class="tag tag-draft">To confirm</span>}
+  </div>
+  <h3>
+    {
+      href ? (
+        <a href={href} {...(data.external ? { rel: 'external noopener' } : {})}>
+          {data.title}
+          {data.external && <span class="visually-hidden"> (opens an external site)</span>}
+        </a>
+      ) : (
+        data.title
+      )
+    }
+  </h3>
+  {
+    (data.dateLabel || data.location) && (
+      <p class="small meta">
+        {data.dateLabel}
+        {data.dateLabel && data.location && ' · '}
+        {data.location}
+      </p>
+    )
+  }
+  <p>{data.summary}</p>
+</article>
+
+<style>
+  .meta {
+    font-weight: 700;
+    margin-top: -0.25rem;
+  }
+  .on-dark .meta {
+    color: rgba(255, 255, 255, 0.9);
+  }
+</style>

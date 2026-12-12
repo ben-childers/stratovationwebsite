@@ -1,0 +1,97 @@
+---
+import type { Partner } from '../data/partners';
+interface Props {
+  partner: Partner;
+}
+const { partner } = Astro.props;
+const initials = partner.name
+  .split(' ')
+  .map((n) => n[0])
+  .join('');
+---
+
+<article class="tile tile-white partner">
+  <div class="portrait" aria-hidden={partner.photo ? undefined : 'true'}>
+    {
+      partner.photo ? (
+        <img src={partner.photo} alt={partner.photoAlt ?? `${partner.name}, ${partner.role}`} width="320" height="320" loading="lazy" />
+      ) : (
+        <span class="initials">{initials}</span>
+      )
+    }
+  </div>
+  <div>
+    <h3>{partner.name}</h3>
+    <p class="role">{partner.role}</p>
+  </div>
+  <p>{partner.bio}</p>
+  <div class="owns">
+    <p class="small"><strong>Leads:</strong></p>
+    <ul class="small">
+      {
+        partner.owns.map((o) => (
+          <li>
+            <a href={o.href}>{o.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="spacer"></div>
+  <div class="cluster">
+    {
+      partner.linkedin && (
+        <a class="text-link" href={partner.linkedin} rel="external noopener">
+          {partner.name.split(' ')[0]} on LinkedIn
+        </a>
+      )
+    }
+    {!partner.photo && <span class="tag tag-draft">Photo and bio to confirm</span>}
+  </div>
+</article>
+
+<style>
+  .portrait {
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 14rem;
+    border-radius: var(--radius);
+    background: var(--gradient);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .initials {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--white);
+  }
+
+  .role {
+    color: var(--purple);
+    font-weight: 700;
+    margin-top: -0.25rem;
+  }
+
+  .owns ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .owns li + li {
+    margin-top: 0.25rem;
+  }
+
+  .owns p {
+    margin-bottom: 0.25rem;
+  }
+</style>

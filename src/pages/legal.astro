@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { site } from '../config';
+---
+
+<BaseLayout title="Legal" description="Terms of use for the Stratovation Partners website.">
+  <PageHero eyebrow="Legal" title="Terms of use" lede="The plain terms that cover using this website." />
+  <section class="section-tight">
+    <div class="container">
+      <div class="prose">
+        <DraftNote>A working draft for the partners to review with their own advisor before launch, including the legal entity name and jurisdiction.</DraftNote>
+        <p><em>Last updated: December 2026</em></p>
+        <h2>Using this site</h2>
+        <p>This website is published by {site.name}. You are welcome to read it, link to it and share what you find here. The content is for general information and is not professional advice for your particular situation; an engagement with us is governed by its own written agreement.</p>
+        <h2>Our content</h2>
+        <p>Unless we say otherwise, the text, logos and graphics on this site belong to {site.name}. Client logos belong to their owners and appear with permission. Please ask before reusing our material commercially.</p>
+        <h2>Accuracy</h2>
+        <p>We try to keep the site current, especially the events listings, but things change. If you spot something wrong, tell us and we will fix it.</p>
+        <h2>Liability</h2>
+        <p>We provide this site as is. To the extent the law allows, we are not liable for loss arising from your use of it or from sites we link to.</p>
+        <h2>Contact</h2>
+        <p>Questions about these terms can go to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+{
+  "name": "stratovation-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stratovation Partners corporate site, built with Astro and published with Netlify.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "a11y": "node scripts/a11y.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0"
+  }
+}

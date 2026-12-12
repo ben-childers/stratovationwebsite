@@ -1,0 +1,113 @@
+---
+/**
+ * The path from entry offer to larger engagement, drawn as a simple line
+ * diagram in code (no images). Steps are rendered as an ordered list so the
+ * reading order and the visual order match.
+ */
+interface Step {
+  name: string;
+  summary: string;
+}
+interface Props {
+  steps: Step[];
+  heading?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { steps, heading = 'The path from first step to larger work', headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<div class="path">
+  <Heading>{heading}</Heading>
+  <ol class="path-steps">
+    {
+      steps.map((s, i) => (
+        <li class="path-step">
+          <span class="path-dot" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div class="path-body">
+            <h3>{s.name}</h3>
+            <p class="small">{s.summary}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .path-steps {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    max-width: none;
+    display: grid;
+    gap: 1.25rem;
+    position: relative;
+  }
+
+  .path-step {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .path-dot {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .path-step:first-child .path-dot {
+    background: var(--purple);
+  }
+
+  /* connecting line */
+  .path-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(1.25rem - 1.5px);
+    top: 2.5rem;
+    bottom: -1.25rem;
+    width: 3px;
+    background: linear-gradient(var(--blue), var(--purple));
+    opacity: 0.35;
+  }
+
+  .path-body h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.15rem;
+  }
+
+  @media (min-width: 64em) {
+    .path-steps {
+      grid-template-columns: repeat(var(--steps, 4), 1fr);
+      gap: 1.5rem;
+    }
+
+    .path-step {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .path-step:not(:last-child)::before {
+      left: 2.5rem;
+      right: -1.5rem;
+      top: calc(1.25rem - 1.5px);
+      bottom: auto;
+      width: auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+    }
+  }
+</style>

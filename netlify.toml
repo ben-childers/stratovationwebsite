@@ -1,0 +1,108 @@
+# Netlify build and deploy settings for stratovation.digital.
+# The main branch is the live site. Every pull request gets a deploy preview.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Security and caching headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Permanent redirects from the old HubSpot CMS paths, so existing links and
+# search rankings carry over. Netlify ignores query strings when matching
+# unless they are listed, so ?hsLang=en addresses fall through to these too.
+
+[[redirects]]
+  from = "/about-stratovation"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/about-stratovation/*"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/agency-toolkit-for-growth"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/agency-toolkit-for-growth/*"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/toolkit-for-growth"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/start-your-transformation"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/start-your-transformation/*"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/ai-adoption"
+  to = "/services/mission-dividend"
+  status = 301
+
+[[redirects]]
+  from = "/growth-and-expansion-strategy"
+  to = "/services/go-to-market"
+  status = 301
+
+[[redirects]]
+  from = "/organization-design"
+  to = "/services/change-management"
+  status = 301
+
+[[redirects]]
+  from = "/futures-design"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+# Old HubSpot blog paths, if any were indexed
+[[redirects]]
+  from = "/blog"
+  to = "/ideas-and-events"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/ideas-and-events"
+  status = 301

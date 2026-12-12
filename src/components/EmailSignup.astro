@@ -1,0 +1,118 @@
+---
+import { hubspot, site } from '../config';
+interface Props {
+  source?: string;
+  onDark?: boolean;
+  compact?: boolean;
+}
+const { source = 'site', onDark = false, compact = false } = Astro.props;
+const id = `signup-${source}`;
+---
+
+<form
+  class:list={['signup', { 'signup-dark': onDark, 'signup-compact': compact }]}
+  data-hubspot-form
+  data-portal={hubspot.portalId}
+  data-form={hubspot.forms.newsletter}
+  data-source={source}
+  novalidate
+>
+  <div class="field">
+    <label for={`${id}-email`}>Work email</label>
+    <div class="signup-row">
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required inputmode="email" />
+      <button class:list={['btn', onDark ? 'btn-on-dark' : 'btn-primary']} type="submit">Sign up</button>
+    </div>
+    <p class="error" id={`${id}-error`}>Please enter a valid email address.</p>
+  </div>
+  <input type="hidden" name="signup_source" value={source} />
+  <p class="small consent">
+    By signing up you agree to hear from {site.name} now and then. You can unsubscribe at any time. See our
+    <a href="/privacy">privacy policy</a>.
+  </p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .signup .signup-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .signup .signup-row input {
+    flex: 1 1 14rem;
+  }
+
+  .signup-dark .field label {
+    color: var(--white);
+  }
+
+  .signup-dark .consent,
+  .signup-dark .consent a {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .signup-dark .field input {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .signup-dark .field input:focus-visible {
+    outline-color: var(--white);
+  }
+
+  .signup-dark .error {
+    color: #ffd6d6;
+  }
+
+  .consent {
+    margin-top: 0.25rem;
+  }
+
+  .signup-compact .consent {
+    font-size: 0.85rem;
+  }
+</style>
+
+<script>
+  import { submitToHubSpot, validateField } from '../lib/hubspot';
+
+  document.querySelectorAll<HTMLFormElement>('form.signup[data-hubspot-form]').forEach((form) => {
+    const email = form.querySelector<HTMLInputElement>('input[type="email"]')!;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    email.addEventListener('blur', () => validateField(email));
+    email.addEventListener('input', () => {
+      if (email.getAttribute('aria-invalid') === 'true') validateField(email);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      if (!validateField(email)) {
+        email.focus();
+        return;
+      }
+      button.disabled = true;
+      const result = await submitToHubSpot({
+        portalId: form.dataset.portal ?? '',
+        formGuid: form.dataset.form ?? '',
+        fields: { email: email.value.trim(), signup_source: form.dataset.source },
+        consentText: 'I agree to receive occasional email from Stratovation Partners.',
+      });
+      button.disabled = false;
+      if (result.ok) {
+        status.dataset.state = 'success';
+        status.textContent = 'Thanks, you are on the list.';
+        form.reset();
+      } else if (result.reason === 'not-configured') {
+        status.dataset.state = 'info';
+        status.textContent = 'The email list is not connected yet. Email us and we will add you by hand.';
+      } else {
+        status.dataset.state = 'error';
+        status.textContent = result.message;
+      }
+    });
+  });
+</script>

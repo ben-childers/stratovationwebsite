@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PartnerCard from '../components/PartnerCard.astro';
+import LogoWall from '../components/LogoWall.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { partners } from '../data/partners';
+---
+
+<BaseLayout
+  title="About"
+  description="Stratovation Partners is a human design shop: three partners who have built new things inside mission-driven organizations and now do that work alongside nonprofits and agencies."
+>
+  <PageHero
+    eyebrow="About"
+    title="A human design shop. Not graphic design, people design."
+    lede="Stratovation Partners is a small partnership that helps social impact organizations build new things and change how they work. We have done this work ourselves, from the inside, and we do it alongside your team rather than handing over a report and leaving."
+  />
+
+  <section class="section-tight" aria-labelledby="story-heading">
+    <div class="container">
+      <div class="prose">
+        <h2 id="story-heading">The firm, in a few paragraphs</h2>
+        <p>
+          Clients call us when they need to research, design, develop or launch something new into the nonprofit
+          sector, and when they want to build the team and the habits to keep doing that without us. Sometimes the new
+          thing is a product or a service. Sometimes it is a way of working that the organization has outgrown. More and
+          more often it starts with a simpler question: AI is giving our people time back, so what should we do with it?
+        </p>
+        <p>
+          We came to this work from inside mission-driven organizations, where we built programs, launched products and
+          led teams through changes we did not always get to choose. That history matters because it means we understand
+          the budgets, the boards and the politics, and we understand both the for-profit and nonprofit worlds because we
+          have led in both. It also means we are a little impatient with strategy that stops at the slide deck. Our read
+          is that the best use of our time is working side by side with clients on the hard, specific problem in front of
+          them, which is why every service we offer starts with a small first step and only grows if that step earns it.
+        </p>
+        <h2>How we work</h2>
+        <p>
+          Three habits run through everything. We work <strong>side by side with your team</strong>, inside the
+          meetings and the spreadsheets, because the knowledge should stay with you when we leave. We
+          <strong>start small</strong>, with a first step that is well defined and easy to say yes to, so trust is built
+          on work rather than on a proposal. And we <strong>build the habits</strong>, the rhythms, the guardrails and
+          the ownership, so your team can carry the work forward on its own.
+        </p>
+        <p>
+          We should also say what we are not. We are not an AI vendor, and we do not think the point of this moment is
+          to do more with fewer people. The point, as we see it, is to be braver about the mission with the time that
+          comes back.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="values-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="values-heading">What it should feel like to work with us</h2>
+      </div>
+      <ul class="bento values" role="list">
+        <li class="tile tile-blue-tint span-3"><h3>Co-creation</h3><p class="small">We design with the people who do the work, in the room, not for them from a distance.</p></li>
+        <li class="tile tile-purple-tint span-3"><h3>Learning together</h3><p class="small">Nobody has this figured out, including us, so we say what we know and what we are still testing.</p></li>
+        <li class="tile tile-alabaster span-3"><h3>Joyful optimism</h3><p class="small">The problems are real, and so is the chance to do something better with them. We hold both.</p></li>
+        <li class="tile tile-white span-3"><h3>Genuine authenticity</h3><p class="small">We tell you when we are not the right fit, and we would rather lose the work than pretend.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The partners</span>
+        <h2 id="team-heading">Three partners and co-founders</h2>
+        <p>
+          Each of us champions the services we know best and watches the market for them, and all of us sell and deliver
+          across the whole firm. Listed alphabetically, because that is the only order that does not suggest a rank.
+        </p>
+        <DraftNote>Bios, photos and LinkedIn links are drafts for the partners to confirm.</DraftNote>
+      </div>
+      <div class="grid-3">
+        {partners.map((p) => <PartnerCard partner={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-label="Clients">
+    <div class="container">
+      <div class="tile tile-gradient on-dark">
+        <LogoWall onDark />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .values {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  .values h3 {
+    font-size: 1.15rem;
+  }
+</style>

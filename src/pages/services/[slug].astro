@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServicePath from '../../components/ServicePath.astro';
+import EntryOffer from '../../components/EntryOffer.astro';
+import DraftNote from '../../components/DraftNote.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((s) => ({ params: { slug: s.id }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const { data } = service;
+const { Content } = await render(service);
+const all = await getCollection('services');
+const handoffs = data.handsOffTo.map((id) => all.find((s) => s.id === id)).filter(Boolean);
+const owners = [data.owner, data.coLead].filter(Boolean).join(' and ');
+---
+
+<BaseLayout title={data.title} description={data.description}>
+  <PageHero eyebrow={data.title} title={data.headline} lede={data.promise}>
+    <div class="cluster hero-meta">
+      <a class="btn btn-primary" href={data.entryOffer.href}>{data.entryOffer.cta}</a>
+      <span class="small muted">Led by {owners}</span>
+    </div>
+    {
+      data.status === 'draft' && (
+        <div class="mt-2">
+          <DraftNote label="Draft page">
+            This page is an information-architecture placeholder with copy polished from the partners' retreat
+            statement. It will be filled in once the service is confirmed.
+          </DraftNote>
+        </div>
+      )
+    }
+  </PageHero>
+
+  <section class="section-tight" aria-label="About this service">
+    <div class="container">
+      <div class="bento">
+        <div class="tile tile-blue-tint span-4">
+          <span class="eyebrow">Who it's for</span>
+          <h2 class="h3">Is this you?</h2>
+          <ul class="checks">
+            {data.whoFor.map((w) => <li>{w}</li>)}
+          </ul>
+        </div>
+
+        <div class="tile tile-white span-8">
+          <span class="eyebrow">The problem, in your words</span>
+          <p class="lede problem">{data.problem}</p>
+        </div>
+
+        <div class="tile tile-alabaster span-12">
+          <ServicePath steps={data.path} />
+        </div>
+
+        <div class="tile tile-white span-6">
+          <span class="eyebrow">What you walk away with</span>
+          <ul class="checks">
+            {data.walkAway.map((w) => <li>{w}</li>)}
+          </ul>
+        </div>
+
+        <div class="tile tile-purple-tint span-6">
+          <span class="eyebrow">Why us</span>
+          <p>{data.whyUs}</p>
+        </div>
+
+        {
+          data.story && (
+            <div class="tile tile-white span-7">
+              <span class="eyebrow">A short story</span>
+              <DraftNote label="Story to confirm">{data.story}</DraftNote>
+            </div>
+          )
+        }
+
+        {
+          data.tiers && (
+            <div class:list={['tile', 'tile-alabaster', data.story ? 'span-5' : 'span-12']}>
+              <span class="eyebrow">Three sizes of engagement</span>
+              <dl class="tiers">
+                {data.tiers.map((t) => (
+                  <>
+                    <dt>{t.name}</dt>
+                    <dd>{t.scope}</dd>
+                  </>
+                ))}
+              </dl>
+              <p class="small muted">Scope, not price. We talk through cost once we understand the work.</p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-label="More detail">
+    <div class="container">
+      <div class="prose service-prose">
+        <Content />
+      </div>
+      {
+        handoffs.length > 0 && (
+          <p class="small mt-2 handoff">
+            <strong>Often leads into:</strong>{' '}
+            {handoffs.map((h, i) => (
+              <>
+                {i > 0 && ' and '}
+                <a href={`/services/${h!.id}`}>{h!.data.title}</a>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <EntryOffer
+        name={data.entryOffer.name}
+        summary={data.entryOffer.summary}
+        cta={data.entryOffer.cta}
+        href={data.entryOffer.href}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-meta {
+    margin-top: 1.5rem;
+  }
+
+  .h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+  }
+
+  .problem {
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 60ch;
+  }
+
+  .checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checks li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .checks li + li {
+    margin-top: 0.6rem;
+  }
+
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--purple);
+  }
+
+  .tiers {
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.25rem 1rem;
+  }
+
+  .tiers dt {
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 0.75rem;
+  }
+
+  .tiers dd {
+    margin: 0;
+  }
+
+  .service-prose :global(h2) {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+  }
+
+  .handoff {
+    max-width: var(--measure);
+  }
+</style>

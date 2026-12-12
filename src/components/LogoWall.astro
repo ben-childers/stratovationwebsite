@@ -1,0 +1,62 @@
+---
+import { clientLogos } from '../data/proof';
+interface Props {
+  heading?: string;
+  onDark?: boolean;
+}
+const { heading = 'Organizations we have worked with', onDark = true } = Astro.props;
+---
+
+<div class:list={['logo-wall-block', { 'on-dark': onDark }]}>
+  <h2 class="logo-heading">{heading}</h2>
+  <ul class="logo-wall" role="list">
+    {
+      clientLogos.map((c) => (
+        <li class="logo">
+          {c.file ? <img src={c.file} alt={c.name} loading="lazy" width="160" height="48" /> : <span>{c.name}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .logo-wall-block {
+    list-style: none;
+  }
+
+  .logo-wall {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+
+  .logo-heading {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+    color: inherit;
+  }
+
+  .on-dark .logo-heading {
+    color: var(--white);
+  }
+
+  :not(.on-dark) > .logo-wall .logo {
+    background: var(--white);
+    color: var(--grey);
+    border: 1px solid var(--line);
+  }
+
+  .logo img {
+    max-height: 3rem;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  :not(.on-dark) > .logo-wall .logo img {
+    filter: grayscale(1) opacity(0.8);
+  }
+</style>

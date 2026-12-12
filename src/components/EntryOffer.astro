@@ -1,0 +1,66 @@
+---
+/**
+ * The entry offer block that closes every service page as a full-width tile.
+ * One gradient moment per page, as the brief asks.
+ */
+interface Props {
+  eyebrow?: string;
+  name: string;
+  summary: string;
+  cta: string;
+  href: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  eyebrow = 'The first step',
+  name,
+  summary,
+  cta,
+  href,
+  secondaryLabel = 'Or just talk to us',
+  secondaryHref = '/contact',
+} = Astro.props;
+---
+
+<section class="entry-offer tile tile-gradient on-dark" aria-labelledby="entry-offer-heading">
+  <div class="entry-offer-inner">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id="entry-offer-heading">{name}</h2>
+      <p class="lede">{summary}</p>
+    </div>
+    <div class="cluster entry-offer-actions">
+      <a class="btn btn-on-dark btn-lg" href={href}>{cta}</a>
+      <a class="btn btn-ghost-on-dark" href={secondaryHref}>{secondaryLabel}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .entry-offer {
+    padding: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .entry-offer-inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .entry-offer .lede {
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 56ch;
+  }
+
+  @media (min-width: 64em) {
+    .entry-offer-inner {
+      grid-template-columns: 1.6fr 1fr;
+      gap: 3rem;
+    }
+
+    .entry-offer-actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

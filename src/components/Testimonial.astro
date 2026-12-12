@@ -1,0 +1,34 @@
+---
+import type { Testimonial } from '../data/proof';
+interface Props {
+  item: Testimonial;
+  span?: number;
+  variant?: 'white' | 'purple-tint' | 'blue-tint';
+}
+const { item, span = 6, variant = 'purple-tint' } = Astro.props;
+---
+
+<figure class:list={['tile', `tile-${variant}`, `span-${span}`, 'testimonial']}>
+  <blockquote>
+    <p>{item.quote}</p>
+  </blockquote>
+  <figcaption>
+    <strong>{item.name}</strong>, {item.role}, {item.organization}
+    {item.status === 'draft' && <span class="tag tag-draft" style="margin-left:.5rem">Quote to confirm</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .testimonial {
+    justify-content: center;
+  }
+  .testimonial blockquote::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--coral);
+    margin-bottom: 1rem;
+  }
+</style>

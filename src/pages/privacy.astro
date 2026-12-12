@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { site } from '../config';
+---
+
+<BaseLayout title="Privacy policy" description="How Stratovation Partners collects, uses and protects your information on this site.">
+  <PageHero eyebrow="Privacy" title="Privacy policy" lede="The short version: we collect what you give us through the forms, we keep it in HubSpot, and we use it to reply to you and, if you asked, to send occasional email. Here is the longer version." />
+  <section class="section-tight">
+    <div class="container">
+      <div class="prose">
+        <DraftNote>This policy is a working draft for the partners to review with their own advisor before launch. Fill in the analytics tool once it is chosen.</DraftNote>
+        <p><em>Last updated: December 2026</em></p>
+
+        <h2>Who we are</h2>
+        <p>{site.name} operates this website at {site.url}. If you have a question about this policy or your information, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <h2>What we collect</h2>
+        <p>When you fill in a form on this site (the contact form, the email signup or the readiness test) we collect what you type: your name, your work email, your organization, which service or first step you are interested in, your message and, for the readiness test, your answers and your result. We also receive the address of the page the form was on.</p>
+        <p>We do not collect payment details on this site and we do not ask for sensitive personal information.</p>
+
+        <h2>Where it goes and why</h2>
+        <p>Form submissions are sent to HubSpot, which is where we keep our contact list and our customer relationship records. We use your details to reply to your message, to follow up on a readiness test if you asked us to, and, if you signed up, to send you occasional email about debates, events and research. Every email we send includes a link to unsubscribe, and you can also just reply and ask.</p>
+
+        <h2>Cookies and analytics</h2>
+        <p>HubSpot may set a cookie so that a form submission can be connected to your earlier visits to this site. We may also use a website analytics tool to understand which pages people read; the tool and what it records will be named here once chosen. We do not sell your information or share it with advertisers.</p>
+
+        <h2>How long we keep it</h2>
+        <p>We keep contact records for as long as we have a working relationship or a reasonable prospect of one, and we remove them on request.</p>
+
+        <h2>Your choices</h2>
+        <p>You can ask us at any time to see, correct or delete the information we hold about you, or to stop emailing you. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will do it.</p>
+
+        <h2>Links to other sites</h2>
+        <p>This site links to Cool/Scary AI, LinkedIn and other sites we do not control. Their privacy practices are their own.</p>
+
+        <h2>Changes</h2>
+        <p>If we change this policy we will update the date at the top of this page.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

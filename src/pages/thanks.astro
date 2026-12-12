@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="Thanks, we have it" noindex>
+  <PageHero
+    title="Thanks, we have it."
+    lede="One of the partners will read your message and reply, usually within two working days. In the meantime, the readiness test is a useful way to spend two minutes, and Ideas and events will show you what we are up to."
+  >
+    <div class="cluster mt-2">
+      <a class="btn btn-primary" href="/readiness-test">Take the readiness test</a>
+      <a class="btn btn-secondary" href="/ideas-and-events">See Ideas and events</a>
+    </div>
+  </PageHero>
+</BaseLayout>

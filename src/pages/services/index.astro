@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import EntryOffer from '../../components/EntryOffer.astro';
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const byId = Object.fromEntries(services.map((s) => [s.id, s]));
+const md = byId['mission-dividend'];
+---
+
+<BaseLayout
+  title="Services"
+  description="Five ways Stratovation Partners helps nonprofits and agencies: Mission Dividend, product and service development, go-to-market, fractional leadership and change management. Each starts with a small first step."
+>
+  <PageHero
+    eyebrow="Services"
+    title="Five services, one way of working."
+    lede="Each service starts with a small, well-defined first step and grows into larger work only if that first step earns it. They also hand off to each other, because the problems rarely arrive one at a time."
+  />
+
+  <section class="section-tight" aria-labelledby="map-heading">
+    <div class="container">
+      <h2 id="map-heading" class="visually-hidden">How the services connect</h2>
+      <div class="bento">
+        <ServiceCard service={md} span={12} variant="tint" headingLevel="h2" />
+        {services.filter((s) => s.id !== 'mission-dividend').map((s) => <ServiceCard service={s} span={6} variant="white" headingLevel="h2" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="handoff-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How they connect</span>
+        <h2 id="handoff-heading">Each first step leads somewhere, and the services hand off to each other.</h2>
+      </div>
+      <div class="bento">
+        <div class="tile tile-alabaster span-12 map">
+          <ol class="map-list">
+            {
+              services.map((s) => (
+                <li class="map-row">
+                  <div class="map-service">
+                    <h3>
+                      <a href={`/services/${s.id}`}>{s.data.shortTitle ?? s.data.title}</a>
+                    </h3>
+                  </div>
+                  <div class="map-chain" aria-label={`Path for ${s.data.title}`}>
+                    <span class="chip chip-entry">{s.data.entryOffer.name}</span>
+                    <span class="arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                    <span class="chip">{s.data.path[s.data.path.length - 1].name}</span>
+                    {s.data.handsOffTo.length > 0 && (
+                      <>
+                        <span class="arrow" aria-hidden="true">
+                          &rarr;
+                        </span>
+                        <span class="small handoff">
+                          leads into{' '}
+                          {s.data.handsOffTo.map((id, i) => (
+                            <>
+                              {i > 0 && ' and '}
+                              <a href={`/services/${id}`}>{byId[id]?.data.shortTitle ?? byId[id]?.data.title}</a>
+                            </>
+                          ))}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <EntryOffer
+        eyebrow="Not sure where to start?"
+        name="Take the two-minute readiness test"
+        summary="Eight questions about capacity, direction, guardrails and habits. It ends with a plain read on where you stand and a suggested first move, which is usually one of the five first steps above."
+        cta="Take the readiness test"
+        href="/readiness-test"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .map-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .map-row {
+    display: grid;
+    gap: 0.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .map-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 64em) {
+    .map-row {
+      grid-template-columns: 16rem 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+  }
+
+  .map-service h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .map-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    color: var(--blue-deep);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .chip-entry {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: var(--white);
+  }
+
+  .arrow {
+    color: var(--purple);
+    font-weight: 700;
+  }
+
+  .handoff {
+    color: var(--grey);
+  }
+</style>

@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LogoWall from '../components/LogoWall.astro';
+import Testimonial from '../components/Testimonial.astro';
+import IdeaCard from '../components/IdeaCard.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getCollection } from 'astro:content';
+import { site, primaryCta } from '../config';
+import { testimonials, triggers } from '../data/proof';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const missionDividend = services.find((s) => s.id === 'mission-dividend')!;
+const otherServices = services.filter((s) => s.id !== 'mission-dividend');
+
+const ideas = await getCollection('ideas');
+const coolScary = ideas.find((i) => i.id === 'cool-scary-ai')!;
+const nextEvent = ideas
+  .filter((i) => i.data.kind === 'event' && i.data.date && i.data.date > new Date())
+  .sort((a, b) => a.data.date!.getTime() - b.data.date!.getTime())[0];
+const latestTalk = ideas.find((i) => i.id === 'talk-ai-dividend')!;
+---
+
+<BaseLayout title={site.name} description={site.description}>
+  <!-- Hero: the one place the gradient carries the whole screen -->
+  <section class="hero on-dark" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="tag tag-on-dark">For nonprofits and the agencies that serve them</span>
+        <h1 id="hero-heading">AI is giving your team time back. We help you build something with it.</h1>
+        <p class="lede">
+          The hours AI saves have a way of disappearing into more email. Stratovation Partners works side by side with
+          nonprofit and agency teams to name that freed capacity, point it at the mission and turn it into new
+          products, services and ways of working that last.
+        </p>
+        <div class="cluster hero-actions">
+          <a class="btn btn-on-dark btn-lg" href={primaryCta.href}>{primaryCta.label}</a>
+          <a class="btn btn-ghost-on-dark" href="/contact">Book a short call</a>
+        </div>
+        <p class="small hero-note">The test takes about two minutes and ends with a suggested first move.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <img src="/logos/sp-logomark-white.svg" alt="" width="320" height="320" />
+      </div>
+    </div>
+  </section>
+
+  <!-- You might be here because -->
+  <section class="section-tight" aria-labelledby="triggers-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">You might be here because</span>
+        <h2 id="triggers-heading">Something specific changed, and the old plan stopped fitting.</h2>
+        <p>
+          Nobody looks for a firm like ours on a quiet week. These are the four reasons people usually reach out, and
+          each one points to a different place to start.
+        </p>
+      </div>
+      <ul class="bento triggers" role="list">
+        {
+          triggers.map((t) => (
+            <li class="tile tile-white tile-link span-3">
+              <h3>
+                <a href={t.href}>{t.title}</a>
+              </h3>
+              <p class="small">{t.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- The main bento grid -->
+  <section class="section-tight" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">One front door, five ways to help</span>
+        <h2 id="services-heading">Start with the dividend, then pick the box that fits.</h2>
+        <p>
+          Most clients begin with Mission Dividend because it answers the question everyone is asking right now. The
+          other four services are where that work usually leads, and each one is a place you can start on its own.
+        </p>
+      </div>
+
+      <div class="bento">
+        <!-- Mission Dividend: the largest tile, with the readiness test inside it -->
+        <article class="tile tile-gradient on-dark span-8 row-2 md-tile">
+          <span class="eyebrow">Mission Dividend</span>
+          <h3 class="display md-heading">
+            <a href="/services/mission-dividend" class="md-link">{missionDividend.data.headline}</a>
+          </h3>
+          <p class="lede">{missionDividend.data.promise}</p>
+          <p>
+            We frame what the freed time could be for, build a roadmap of everyday use cases your team will recognize,
+            measure the dividend as it arrives and decide together how to spend it, with guardrails and change management
+            built in from the first conversation.
+          </p>
+          <div class="spacer"></div>
+          <div class="md-test">
+            <div>
+              <h4>Start with the two-minute readiness test</h4>
+              <p class="small">
+                Eight honest questions about capacity, direction, guardrails and habits. You get a plain read on where
+                you stand and one suggested first move. No sales call attached.
+              </p>
+            </div>
+            <a class="btn btn-on-dark" href={primaryCta.href}>{primaryCta.label}</a>
+          </div>
+        </article>
+
+        {otherServices.slice(0, 2).map((s) => <ServiceCard service={s} span={4} variant="white" />)}
+        {otherServices.slice(2).map((s) => <ServiceCard service={s} span={4} variant="white" />)}
+
+        <!-- How we work -->
+        <article class="tile tile-blue-tint span-4">
+          <span class="eyebrow">How we work</span>
+          <h3>Side by side, starting small</h3>
+          <p class="small">
+            We work inside your team rather than handing over a report, we start with a first step small enough to say
+            yes to, and we build the habits so your team can carry the work forward when we step back.
+          </p>
+          <a class="text-link" href="/about">More about how we work</a>
+        </article>
+
+        <Testimonial item={testimonials[0]} span={4} variant="purple-tint" />
+
+        <!-- Cool/Scary AI feature -->
+        <article class="tile tile-purple on-dark tile-link span-4">
+          <span class="tag tag-on-dark">Our event series and show</span>
+          <h3>
+            <a href={coolScary.data.href} rel="external noopener">
+              Cool/Scary AI<span class="visually-hidden"> (opens the Cool/Scary AI site)</span>
+            </a>
+          </h3>
+          <p>
+            Two feelings everyone has about AI at once, taken seriously in the same room. Live events in four cities are
+            planned for 2027, and the show lives at coolslashscary.ai.
+          </p>
+          <div class="spacer"></div>
+          <span class="text-link" aria-hidden="true">Visit coolslashscary.ai</span>
+        </article>
+
+        <!-- Logo band -->
+        <div class="tile tile-blue span-12 on-dark">
+          <LogoWall onDark />
+          <p class="small logos-note">
+            Placeholder: logos are shown as names until the files are added.
+          </p>
+        </div>
+
+        <!-- Latest from Ideas and events -->
+        {nextEvent ? <IdeaCard item={nextEvent} span={4} variant="white" /> : null}
+        <IdeaCard item={latestTalk} span={4} variant="white" />
+        <Testimonial item={testimonials[1]} span={4} variant="blue-tint" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Email signup + contact -->
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="bento">
+        <div class="tile tile-alabaster span-5">
+          <span class="eyebrow">Stay in the loop</span>
+          <h2 id="signup-heading" class="h3">Debates, events and research, once in a while</h2>
+          <p class="small">
+            We send a short note when there is a new Great AI Debate, a Cool/Scary AI event or a piece of research worth
+            your time. That is all it is for.
+          </p>
+          <EmailSignup source="home" />
+          <div class="spacer"></div>
+          <p class="small">
+            Prefer to look around first? <a href="/ideas-and-events">See what is coming up</a>.
+          </p>
+        </div>
+        <div class="tile tile-white span-7">
+          <h2 id="contact-heading" class="visually-hidden">Contact us</h2>
+          <ContactForm heading="Or tell us what is going on" compact />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--gradient);
+    color: var(--white);
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 64em) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .hero h1 {
+    color: var(--white);
+    max-width: 18ch;
+    margin-top: 1rem;
+  }
+
+  .hero .lede {
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 58ch;
+  }
+
+  .hero-actions {
+    margin-top: 1.75rem;
+  }
+
+  .hero-note {
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 1rem;
+  }
+
+  .hero-mark {
+    display: none;
+  }
+
+  @media (min-width: 64em) {
+    .hero-mark {
+      display: block;
+      justify-self: end;
+      opacity: 0.18;
+    }
+    .hero-mark img {
+      width: min(22rem, 100%);
+    }
+  }
+
+  .triggers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+
+  .triggers h3 {
+    font-size: 1.2rem;
+  }
+
+  .md-tile {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .md-heading {
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+    margin-top: 0.25rem;
+  }
+
+  .md-link {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .md-link:hover {
+    text-decoration: underline;
+  }
+
+  .md-tile .lede {
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .md-test {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.14);
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  @media (min-width: 48em) {
+    .md-test {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  .md-test h4 {
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+
+  .logos-note {
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 0.5rem;
+  }
+
+  .h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+  }
+</style>

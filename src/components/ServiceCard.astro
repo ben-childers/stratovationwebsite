@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  service: CollectionEntry<'services'>;
+  span?: 3 | 4 | 6 | 8 | 12;
+  variant?: 'default' | 'white' | 'tint';
+  headingLevel?: 'h2' | 'h3';
+}
+const { service, span = 4, variant = 'white', headingLevel = 'h3' } = Astro.props;
+const { data, id } = service;
+const Heading = headingLevel;
+const tintClass =
+  variant === 'tint'
+    ? data.accent === 'blue'
+      ? 'tile-blue-tint'
+      : data.accent === 'purple'
+        ? 'tile-purple-tint'
+        : ''
+    : variant === 'white'
+      ? 'tile-white'
+      : '';
+---
+
+<article class:list={['tile', 'tile-link', tintClass, `span-${span}`]}>
+  <span class="eyebrow">{data.shortTitle ?? data.title}</span>
+  <Heading><a href={`/services/${id}`}>{data.headline}</a></Heading>
+  <p>{data.promise}</p>
+  <div class="spacer"></div>
+  <p class="entry small">
+    <strong>Start with:</strong> {data.entryOffer.name}
+  </p>
+</article>
+
+<style>
+  .entry {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .tile-blue-tint .entry,
+  .tile-purple-tint .entry {
+    border-top-color: rgba(0, 0, 0, 0.08);
+  }
+</style>

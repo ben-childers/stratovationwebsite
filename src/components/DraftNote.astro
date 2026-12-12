@@ -1,0 +1,15 @@
+---
+/**
+ * Marks placeholder copy or unconfirmed content so partners can spot it on a
+ * deploy preview. Remove the component call once the content is confirmed.
+ */
+interface Props {
+  label?: string;
+}
+const { label = 'Draft' } = Astro.props;
+---
+
+<p class="draft-note">
+  <strong>{label}:</strong>
+  <slot />
+</p>

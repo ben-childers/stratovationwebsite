@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../config';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Contact"
+  description="Start a conversation with Stratovation Partners. Tell us what is going on, or pick the first step that fits: the readiness test, a North Star, a First Move Plan, a Gap Review or a root cause workshop."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Start here."
+    lede="Tell us what is going on and one of the partners will reply, usually within two working days. If you already know which first step fits, the list on the right will take you straight there."
+  />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="bento">
+        <div class="tile tile-white span-7">
+          <ContactForm />
+        </div>
+        <div class="span-5 stack">
+          <div class="tile tile-gradient on-dark">
+            <span class="eyebrow">The quickest first step</span>
+            <h2 class="h3">The two-minute readiness test</h2>
+            <p class="small">
+              Eight honest questions, a plain read on where you stand and one suggested first move. No sales call
+              attached.
+            </p>
+            <a class="btn btn-on-dark" href="/readiness-test">Take the readiness test</a>
+          </div>
+          <div class="tile tile-alabaster">
+            <span class="eyebrow">Or pick a first step</span>
+            <ul class="steps">
+              {
+                services.map((s) => (
+                  <li>
+                    <a href={`/services/${s.id}`}>
+                      <strong>{s.data.entryOffer.name}</strong>
+                    </a>
+                    <span class="small"> · {s.data.shortTitle ?? s.data.title}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="tile tile-white">
+            <h2 class="h3">Other ways to reach us</h2>
+            <p class="small">
+              Email <a href={`mailto:${site.email}`}>{site.email}</a>
+              <br />
+              <a href={site.linkedin} rel="external noopener">Stratovation Partners on LinkedIn</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+  }
+  .stack {
+    --stack: var(--gap);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li + li {
+    margin-top: 0.6rem;
+  }
+</style>
+
+<script>
+  // Pre-select the interest from ?interest=... (service pages link here).
+  const interest = new URLSearchParams(location.search).get('interest');
+  const select = document.getElementById('cf-interest') as HTMLSelectElement | null;
+  if (interest && select) {
+    const match = Array.from(select.options).find((o) => o.value === interest);
+    if (match) select.value = interest;
+  }
+</script>

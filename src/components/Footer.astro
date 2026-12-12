@@ -1,0 +1,154 @@
+---
+import { site, nav, primaryCta } from '../config';
+import EmailSignup from './EmailSignup.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label={`${site.name} home`}>
+          <img src="/logos/sp-logo-horizontal-white.svg" alt="" width="188" height="50" />
+        </a>
+        <p>
+          A human design shop for nonprofits and the agencies that serve them. We help you turn the time AI frees up
+          into new products, services and ways of working, side by side with your team.
+        </p>
+        <p>
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a href={site.linkedin} rel="external noopener">Stratovation Partners on LinkedIn</a>
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <h2 class="footer-heading">Explore</h2>
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} {...(item.external ? { rel: 'external noopener' } : {})}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href={primaryCta.href}>{primaryCta.label}</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-signup">
+        <h2 class="footer-heading">Ideas, debates and events, once in a while</h2>
+        <p class="small">
+          We send a short note when there is a new debate, event or piece of research worth your time, and nothing
+          else.
+        </p>
+        <EmailSignup source="footer" onDark />
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p class="small">
+        &copy; <span id="footer-year">{year}</span> {site.name}. All rights reserved.
+      </p>
+      <ul class="small">
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/legal">Legal</a></li>
+        <li><a href="/sitemap-index.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Keep the footer year current even on a cached build.
+  const el = document.getElementById('footer-year');
+  if (el) el.textContent = String(new Date().getFullYear());
+</script>
+
+<style>
+  .site-footer {
+    background: var(--blue);
+    color: var(--white);
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+    margin-top: var(--section);
+  }
+
+  .site-footer a {
+    color: var(--white);
+  }
+
+  .site-footer a:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 48em) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 0.8fr 1.2fr;
+      gap: 3rem;
+    }
+  }
+
+  .footer-brand img {
+    height: 2.75rem;
+    width: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-brand p {
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 36ch;
+  }
+
+  .footer-heading {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .footer-nav ul,
+  .footer-legal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-nav li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-nav li a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-legal {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .footer-legal ul {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-legal p {
+    color: rgba(255, 255, 255, 0.85);
+  }
+</style>

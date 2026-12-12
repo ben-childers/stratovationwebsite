@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath-1);
+      }
+    </style>
+    <clipPath id="clippath">
+      <path class="cls-1" d="M486.13,249.53c0,131.04-106.06,237.09-237.09,237.09S11.95,380.57,11.95,249.53,118,11.5,249.04,12.44c130.09,.47,237.09,106.06,237.09,237.09Z"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="81.39" y1="419.65" x2="416.69" y2="84.35" gradientTransform="translate(0 502) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d64b0"/>
+      <stop offset=".25" stop-color="#2e63b9"/>
+      <stop offset=".56" stop-color="#5162c2"/>
+      <stop offset=".81" stop-color="#6661c8"/>
+      <stop offset=".98" stop-color="#6e61ca"/>
+    </linearGradient>
+    <clipPath id="clippath-1">
+      <circle class="cls-1" cx="250.96" cy="250.47" r="237.09"/>
+    </clipPath>
+  </defs>
+  <g>
+    <g class="cls-3">
+      <circle class="cls-2" cx="249.04" cy="250" r="237.09"/>
+    </g>
+    <g class="cls-5">
+      <path class="cls-4" d="M245.76,305.13c1.41-8.01,1.89-16.5-8.01-18.85-10.37-2.36-14.14,5.18-15.55,14.14-3.3,16.5-7.07,32.52-9.43,49.02-.94,8.01-15.99,83.64-24.47,129.37,3.64,.97,14.47,3.53,20.58,4.44,0,0,13.79-56.98,19.91-93.74,1.41-10.37,14.14-71.18,16.97-84.37Z"/>
+    </g>
+  </g>
+  <path class="cls-4" d="M338.96,30.25c-117.22,77.53-166.27,144.76-160.33,181.15,10.07,61.71,78.35,32.82,134.05,9.18,37.05-15.72,52.29-16.21,65.25-5.52,52.9,43.62-292.89,205.76-292.89,205.76l5.35,5.17,11.13,9.69c245.66-121.22,281.95-144.28,304.93-178.76,9.43-14.14,23.57-42.42-9.43-65.99-46.66-33.33-150.83,42.42-183.83,23.57-28.94-16.54,32.36-85.69,140.7-177.48l-14.94-6.77Z"/>
+</svg>

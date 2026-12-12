@@ -1,0 +1,152 @@
+---
+import { hubspot, site } from '../config';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  /** Pre-select a service or entry offer, for example from a service page. */
+  preselect?: string;
+  heading?: string;
+  compact?: boolean;
+}
+const { preselect = '', heading = 'Tell us what is going on', compact = false } = Astro.props;
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const options = [
+  { value: 'readiness-test', label: 'The innovation readiness test' },
+  ...services.flatMap((s) => [
+    { value: s.id, label: s.data.shortTitle ?? s.data.title },
+    { value: `${s.id}:entry`, label: `${s.data.entryOffer.name} (${s.data.shortTitle ?? s.data.title})` },
+  ]),
+  { value: 'speaking', label: 'A talk, debate or Cool/Scary AI event' },
+  { value: 'something-else', label: 'Something else' },
+];
+---
+
+<form
+  class:list={['contact-form', { compact }]}
+  id="contact-form"
+  data-hubspot-form
+  data-portal={hubspot.portalId}
+  data-form={hubspot.forms.contact}
+  novalidate
+>
+  <h2 class="form-heading">{heading}</h2>
+  <p class="small muted">All fields marked required are needed, the rest help us reply well.</p>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="cf-firstname">First name <span class="req">(required)</span></label>
+      <input id="cf-firstname" name="firstname" type="text" autocomplete="given-name" required />
+      <p class="error">Please tell us your first name.</p>
+    </div>
+    <div class="field">
+      <label for="cf-lastname">Last name <span class="req">(required)</span></label>
+      <input id="cf-lastname" name="lastname" type="text" autocomplete="family-name" required />
+      <p class="error">Please tell us your last name.</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">Work email <span class="req">(required)</span></label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+    <p class="error">Please enter a valid email address so we can reply.</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-company">Organization</label>
+    <input id="cf-company" name="company" type="text" autocomplete="organization" />
+  </div>
+
+  <div class="field">
+    <label for="cf-interest">What are you interested in?</label>
+    <select id="cf-interest" name="service_interest">
+      <option value="">Choose one, or leave it blank</option>
+      {options.map((o) => <option value={o.value} selected={o.value === preselect}>{o.label}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">What is going on? <span class="req">(required)</span></label>
+    <p class="hint" id="cf-message-hint">
+      A few sentences is plenty. What is the problem you are stuck on, and what would good look like?
+    </p>
+    <textarea id="cf-message" name="message" required aria-describedby="cf-message-hint"></textarea>
+    <p class="error">Please tell us a little about what is going on.</p>
+  </div>
+
+  <input type="hidden" name="form_source" value="website-contact" />
+  <input type="hidden" name="source_page" value={Astro.url.pathname} />
+
+  <div class="cluster">
+    <button class="btn btn-primary btn-lg" type="submit">Send</button>
+    <span class="small muted">Or email <a href={`mailto:${site.email}`}>{site.email}</a></span>
+  </div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  .form-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  .req {
+    font-weight: 400;
+    color: #6b6b6b;
+    font-size: 0.9rem;
+  }
+
+  .contact-form .grid-2 {
+    gap: 0 var(--gap);
+  }
+</style>
+
+<script>
+  import { submitToHubSpot, validateField } from '../lib/hubspot';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const inputs = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select')
+    ).filter((el) => el.type !== 'hidden');
+
+    inputs.forEach((el) => {
+      el.addEventListener('blur', () => validateField(el));
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') validateField(el);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      const invalid = inputs.filter((el) => !validateField(el));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+      button.disabled = true;
+      const data = new FormData(form);
+      const fields: Record<string, string> = {};
+      data.forEach((v, k) => (fields[k] = String(v)));
+      const result = await submitToHubSpot({
+        portalId: form.dataset.portal ?? '',
+        formGuid: form.dataset.form ?? '',
+        fields,
+        consentText: 'I agree to Stratovation Partners storing my details so they can reply to my message.',
+      });
+      button.disabled = false;
+      if (result.ok) {
+        window.location.href = '/thanks';
+      } else if (result.reason === 'not-configured') {
+        status.dataset.state = 'info';
+        status.textContent =
+          'This form is not connected to HubSpot yet, so nothing was sent. Please email us instead for now.';
+      } else {
+        status.dataset.state = 'error';
+        status.textContent = result.message;
+      }
+    });
+  }
+</script>

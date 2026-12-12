@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <PageHero
+    eyebrow="404"
+    title="That page isn't here."
+    lede="It may have moved when we rebuilt the site. The services, the readiness test and the contact page are all one click away, and if you were looking for something specific, tell us and we will find it."
+  >
+    <div class="cluster mt-2">
+      <a class="btn btn-primary" href="/">Go to the home page</a>
+      <a class="btn btn-secondary" href="/services">See the services</a>
+      <a class="btn btn-secondary" href="/contact">Contact us</a>
+    </div>
+  </PageHero>
+</BaseLayout>

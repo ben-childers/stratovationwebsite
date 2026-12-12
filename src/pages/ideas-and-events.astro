@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import IdeaCard from '../components/IdeaCard.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../config';
+
+const ideas = await getCollection('ideas');
+const byId = Object.fromEntries(ideas.map((i) => [i.id, i]));
+const now = new Date();
+const upcoming = ideas
+  .filter((i) => i.data.kind === 'event' && i.data.date && i.data.date > now)
+  .sort((a, b) => a.data.date!.getTime() - b.data.date!.getTime());
+const next = upcoming[0];
+const rest = upcoming.slice(1);
+const coolScary = byId['cool-scary-ai'];
+const debates = byId['great-ai-debates'];
+const talk = byId['talk-ai-dividend'];
+const research = byId['research-where-time-goes'];
+const show = byId['web-show'];
+const community = byId['ai-hive'];
+---
+
+<BaseLayout
+  title="Ideas and events"
+  description="Cool/Scary AI, the Great AI Debates, talks, research and a growing community: where Stratovation Partners thinks out loud with the nonprofit sector about AI and innovation."
+>
+  <PageHero
+    eyebrow="Ideas and events"
+    title="Thinking out loud, in public, with people doing the work."
+    lede="Most of what we learn comes from rooms full of nonprofit people arguing in good faith about what AI should and should not do. These are the places we do that, and you are welcome at all of them."
+  />
+
+  <section class="section-tight" aria-labelledby="whats-on">
+    <div class="container">
+      <h2 id="whats-on" class="visually-hidden">What is on</h2>
+      <div class="bento">
+        {next && <IdeaCard item={next} span={8} variant="gradient" />}
+        <IdeaCard item={coolScary} span={next ? 4 : 8} variant="purple" />
+        <IdeaCard item={debates} span={next ? 4 : 4} variant="blue-tint" />
+        <IdeaCard item={talk} span={4} variant="white" />
+        <IdeaCard item={research} span={4} variant="white" />
+        {rest.map((e) => <IdeaCard item={e} span={4} variant="white" />)}
+        <IdeaCard item={show} span={4} variant="alabaster" />
+        <IdeaCard item={community} span={4} variant="alabaster" />
+
+        <div class="tile tile-white span-4">
+          <span class="tag tag-purple">Debaters wanted</span>
+          <h3>Would you argue a side?</h3>
+          <p class="small">
+            The Great AI Debates only work when the people on stage actually disagree. If you have a strong view about
+            what nonprofits should do with AI, we would love to hear it, and we will pair you with someone who thinks
+            you are wrong.
+          </p>
+          <div class="spacer"></div>
+          <a class="btn btn-secondary" href="/contact?interest=speaking">Put your name forward</a>
+        </div>
+
+        <div class="tile tile-blue on-dark span-12 signup-tile">
+          <div>
+            <h2 class="h3">Hear about the next one</h2>
+            <p class="small">
+              One short email when there is a new debate, event or piece of research. Nothing else, and you can leave
+              at any time.
+            </p>
+          </div>
+          <EmailSignup source="ideas" onDark compact />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+  }
+
+  .signup-tile {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .signup-tile p {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  @media (min-width: 64em) {
+    .signup-tile {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+</style>

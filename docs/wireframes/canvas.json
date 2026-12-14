@@ -1,0 +1,283 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T11:55:00Z"
+ },
+ "title": "Bento wireframes: Stratovation home page",
+ "launch": {
+  "view": "canvas",
+  "page": "r4"
+ },
+ "pages": [
+  {
+   "id": "r1",
+   "name": "Round 1: three directions"
+  },
+  {
+   "id": "r2",
+   "name": "Round 2: jobs to be done + nav"
+  },
+  {
+   "id": "r4",
+   "name": "Round 4: home page in colour"
+  }
+ ],
+ "boards": {
+  "A-desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1556,
+   "title": "Option A \u00b7 Tile wall \u00b7 desktop"
+  },
+  "A-mobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3914,
+   "title": "Option A \u00b7 mobile (2 columns)"
+  },
+  "B-desktop.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 1440,
+   "h": 2176,
+   "title": "Option B \u00b7 Anchored bento \u00b7 desktop"
+  },
+  "B-mobile.dc.html": {
+   "x": 4160,
+   "y": 0,
+   "w": 390,
+   "h": 3436,
+   "title": "Option B \u00b7 mobile"
+  },
+  "C-desktop.dc.html": {
+   "x": 5280,
+   "y": 0,
+   "w": 1440,
+   "h": 2250,
+   "title": "Option C \u00b7 Bento with a reading spine \u00b7 desktop (recommended)"
+  },
+  "C-mobile.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 390,
+   "h": 3300,
+   "title": "Option C \u00b7 mobile"
+  },
+  "N1-desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "title": "Home \u00b7 hamburger menu \u00b7 job tiles flip \u00b7 client stories \u00b7 desktop",
+   "page": "r2",
+   "is_interactive": true
+  },
+  "N1-mobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3500,
+   "title": "Home \u00b7 phone",
+   "page": "r2",
+   "is_interactive": true
+  },
+  "MD-desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2700,
+   "title": "Mission Dividend \u00b7 desktop",
+   "page": "r3"
+  },
+  "MD-mobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3500,
+   "title": "Mission Dividend \u00b7 phone",
+   "page": "r3"
+  },
+  "FL-desktop.dc.html": {
+   "x": 2400,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "title": "Fractional leadership \u00b7 desktop (template for the other four)",
+   "page": "r3"
+  },
+  "Home-colour.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2950,
+   "title": "Home \u00b7 colour mock-up \u00b7 desktop",
+   "page": "r4",
+   "is_interactive": true
+  },
+  "Hero-1.dc.html": {
+   "x": 2160,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Above the fold \u00b7 1 \u00b7 revised: bolder marks, word on line 2, CTA in a box",
+   "page": "r4",
+   "is_interactive": true
+  },
+  "Home-colour-phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 4050,
+   "title": "Home \u00b7 colour mock-up \u00b7 phone",
+   "page": "r4",
+   "is_interactive": true
+  },
+  "Hero-2.dc.html": {
+   "x": 3680,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Above the fold \u00b7 2 \u00b7 photo full-bleed, words on a card",
+   "page": "r4",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "A-desktop.dc.html",
+  "A-mobile.dc.html",
+  "B-desktop.dc.html",
+  "B-mobile.dc.html",
+  "C-desktop.dc.html",
+  "C-mobile.dc.html",
+  "N1-desktop.dc.html",
+  "N1-mobile.dc.html",
+  "MD-desktop.dc.html",
+  "MD-mobile.dc.html",
+  "FL-desktop.dc.html",
+  "Home-colour.dc.html",
+  "Hero-1.dc.html",
+  "Home-colour-phone.dc.html",
+  "Hero-2.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Stratovation home page: three full-page bento directions (grayscale wireframes)",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "intro": {
+   "x": -700,
+   "y": 0,
+   "w": 600,
+   "text": "How to read these: grey = ordinary tile, darker grey = where the one gradient or accent tile would go, black = the single dark tile per screen (readiness test or Cool/Scary AI). Bars stand for body copy. Dashed white tiles are logos or utility links. Each desktop frame has its phone version to its right. Comment on any tile.",
+   "fill": "gray"
+  },
+  "nA": {
+   "x": 1990,
+   "y": 0,
+   "w": 560,
+   "text": "A \u00b7 TILE WALL (iconwerk logic). Everything is a tile, nav and footer included, on one square unit. Strongest \u2018whole offer at a glance\u2019. Risk: it reads like an app launcher, the hero loses weight, and the voice (flowing paragraphs) has nowhere to live. On phones the squares go two-up, so the page becomes a long scroll of small boxes.",
+   "fill": "orange"
+  },
+  "nB": {
+   "x": 4630,
+   "y": 0,
+   "w": 560,
+   "text": "B \u00b7 ANCHORED BENTO (procreate logic). Slim nav, then every section is a rounded tile with mixed sizes; hero and footer are tiles too. Closest to the two references. Risk: 15 tiles before the footer, and the \u2018you might be here because\u2019 and \u2018how we work\u2019 copy gets squeezed into cards.",
+   "fill": "orange"
+  },
+  "nC": {
+   "x": 7270,
+   "y": 0,
+   "w": 560,
+   "text": "C \u00b7 BENTO WITH A READING SPINE (recommended). Bento grids carry the offer, proof and ideas. The hero, the triggers and \u2018how we work\u2019 sit in open, readable text bands between grids, so Ben\u2019s voice has room and the page has rhythm: breathe, grid, breathe, grid. Feels less like the references, more like a site that uses bento well.",
+   "fill": "green"
+  },
+  "t2": {
+   "x": 0,
+   "y": -260,
+   "text": "Round 2: Option C with jobs-to-be-done tiles, and two ways to lose the top menu",
+   "kind": "title1",
+   "maxW": 3500,
+   "page": "r2"
+  },
+  "r2a": {
+   "x": -700,
+   "y": 0,
+   "w": 600,
+   "page": "r2",
+   "fill": "gray",
+   "text": "Press Play on a frame, then click any service tile: it flips to show what the work looks and feels like, with the entry offer as the button. Tap anywhere on the back to turn it over again. The menu icon opens a full-screen menu. The small label at the top of each tile is meant for the real site too: it says what kind of tile this is (Is this you?, Client story, Start here) so a visitor can scan the grid."
+  },
+  "r2b": {
+   "x": 3510,
+   "y": 0,
+   "w": 560,
+   "page": "r2",
+   "fill": "orange",
+   "text": "Where this could hurt: a flipped tile hides its copy from search engines and from anyone scanning, and on phones a tap that flips competes with a tap that navigates. Keep the service pages as the real home of that copy, and treat the flip as a preview. A hamburger-only menu hides \u2018Services\u2019 from first-time visitors, so the readiness test button stays visible outside the menu."
+  },
+  "t3": {
+   "x": 0,
+   "y": -260,
+   "text": "Round 3: Mission Dividend and one service page, same tile language as the home page",
+   "kind": "title1",
+   "maxW": 3800,
+   "page": "r3"
+  },
+  "r3a": {
+   "x": -700,
+   "y": 0,
+   "w": 600,
+   "page": "r3",
+   "fill": "gray",
+   "text": "Each inner page opens with the job from the home tile, then a bento for who it\u2019s for, the problem, the entry offer, what you walk away with, why us and a story, one wide tile for the path from entry offer to larger engagement, and the entry offer closing as a full-width tile. Long paragraphs stay in the open hero, not in tiles. Use cases and the story are marked for partners to confirm."
+  },
+  "r3b": {
+   "x": 3920,
+   "y": 0,
+   "w": 560,
+   "page": "r3",
+   "fill": "orange",
+   "text": "Fractional leadership stands in for all four service pages: swap the roles row for the four stages (product development), the First Move Plan block (go-to-market) or the three steps and \u2018is this you?\u2019 test (change management). Same grid, same tile kinds, so the service pages feel like one family."
+  },
+  "t4": {
+   "x": 0,
+   "y": -260,
+   "text": "Round 4: the home page in colour",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "r4"
+  },
+  "r4a": {
+   "x": -700,
+   "y": 0,
+   "w": 600,
+   "page": "r4",
+   "fill": "gray",
+   "text": "Brand palette from the guide: Matisse blue, Blue Marguerite purple, Storm Dust grey, Coral for the drawn marks, Alabaster tiles. Urbanist Black for display, Red Hat Display for everything else. The gradient appears three times: the Mission Dividend tile, the menu, and nowhere else but the hero wash. The squiggles are drawn in code, not an image. Client logos are drop slots: drag a logo file onto each grey box."
+  },
+  "r4b": {
+   "x": 2000,
+   "y": 0,
+   "w": 560,
+   "page": "r4",
+   "fill": "orange",
+   "text": "Client tints are sampled from the logo files Ben sent: 4Site orange, PETA blue, Marie Curie blue on a daffodil tint. The strip now holds all twelve logos, which is four more than the brief\u2019s approved eight (Social Currant, St. Anthony\u2019s Guild, Discourse Graphs, Marie Curie): Ben\u2019s call."
+  },
+  "r4c": {
+   "x": 2160,
+   "y": 1100,
+   "w": 1440,
+   "page": "r4",
+   "fill": "green",
+   "text": "Ben chose option 1. Revised: bolder marks (ours, not IDEO\u2019s), the rotating word on line 2, no caption, and the call to action in a gradient bento box that answers the headline: \u2018Spend it on the mission.\u2019 with the button \u2018Find your dividend\u2019. The same hero is now folded into the full colour home page. Press Play to see the word turn."
+  }
+ },
+ "designSystems": []
+}
